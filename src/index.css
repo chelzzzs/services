@@ -215,7 +215,12 @@ body {
   transform: scaleX(1);
   transform-origin: left;
 }
-@media (max-width: 52rem) {
+.nav__brand,
+.nav__links a {
+  white-space: nowrap;
+}
+/* nome + cargo + menu só cabem juntos a partir de ~1000px; abaixo disso o menu sai */
+@media (max-width: 64rem) {
   .nav__links {
     display: none;
   }
