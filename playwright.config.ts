@@ -8,13 +8,13 @@ export default defineConfig({
   // open: "never" — sem isso o relatório abre um servidor e trava terminal/agente quando um teste falha
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://localhost:5173",
+    baseURL: "http://localhost:5173/services/",
     trace: "on-first-retry",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     command: "npm run dev",
-    url: "http://localhost:5173",
+    url: "http://localhost:5173/services/",
     reuseExistingServer: !process.env.CI,
   },
 });

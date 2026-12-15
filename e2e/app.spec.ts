@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("mostra os quatro serviços e o contato", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("trabalho repetitivo");
 
   for (const title of [
@@ -18,7 +18,7 @@ test("mostra os quatro serviços e o contato", async ({ page }) => {
 });
 
 test("etapas manuais viram automáticas ao rolar o impacto", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const caption = page.locator(".impact__visual figcaption strong");
   await expect(caption).toHaveText("6 etapas feitas à mão");
 
@@ -30,7 +30,7 @@ test("etapas manuais viram automáticas ao rolar o impacto", async ({ page }) =>
 });
 
 test("texto sem travessão", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const text = await page.locator("body").innerText();
   expect(text).not.toContain("—");
 });
