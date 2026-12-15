@@ -46,7 +46,7 @@ export const projects: Project[] = [
     name: "Plataforma BackOffice",
     kind: "Plataforma web · integração com ERP",
     description:
-      "Sistema interno de uma rede de clínicas oncológicas. Reúne financeiro, compras, central de guias, telefonia, arquivo e enfermagem em um só lugar, integrado ao ERP hospitalar Tasy.",
+      "Sistema interno que reúne financeiro, compras, central de guias, telefonia, arquivo e enfermagem em um só lugar, integrado ao ERP hospitalar Tasy.",
     tags: ["React", "TypeScript", "Go", "gRPC", "ERP Tasy"],
     image: backofficeImg,
     imageAlt: "Menu circular da plataforma com os módulos Financeiro, Central de Guias, Compras, Telefonia, Arquivo, Enfermagem e Notificações",
