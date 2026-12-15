@@ -34,3 +34,16 @@ test("texto sem travessão", async ({ page }) => {
   const text = await page.locator("body").innerText();
   expect(text).not.toContain("—");
 });
+
+test("fim da página tem chamada de contato com WhatsApp e e-mail", async ({ page }) => {
+  await page.goto("./");
+  const contact = page.locator("#contato");
+  await expect(contact.getByRole("heading", { name: "Vamos conversar?" })).toBeVisible();
+  await expect(contact.getByRole("link", { name: /whatsapp/i })).toBeVisible();
+  await expect(contact.getByRole("link", { name: /@gmail\.com/ })).toHaveAttribute("href", /^mailto:/);
+});
+
+test("projetos incluem o Painel do Paciente", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator("#projetos").getByRole("heading", { name: "Painel do Paciente" })).toBeAttached();
+});

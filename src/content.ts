@@ -32,9 +32,10 @@ export type Project = {
   kind: string;
   description: string;
   tags: string[];
-  /** Print real; sem ele a seção desenha a ilustração do projeto. */
+  /** Print real. Sem print, `art` diz qual ilustração a seção desenha. */
   image?: string;
   imageAlt?: string;
+  art?: "ponto" | "painel";
 };
 
 /** Projetos profissionais. Textos adaptados de portfolio-cosmos/src/data/portfolio.ts. */
@@ -66,6 +67,16 @@ export const projects: Project[] = [
     description:
       "Aplicativo para os funcionários registrarem o ponto pelo celular, com as marcações do dia organizadas para a gestão acompanhar a jornada da equipe.",
     tags: ["Go", "gRPC", "Nitro UI"],
+    art: "ponto",
+  },
+  {
+    id: "painel-paciente",
+    name: "Painel do Paciente",
+    kind: "Tela de TV · fila de atendimento",
+    description:
+      "Painel nas TVs de todas as unidades de uma rede de clínicas oncológicas, com a fila de pacientes de cada setor vinda do ERP Tasy. Avisa com som quando alguém chega e se reconecta sozinho se a rede cair.",
+    tags: ["React", "TypeScript", "Go", "gRPC", "ERP Tasy"],
+    art: "painel",
   },
 ];
 

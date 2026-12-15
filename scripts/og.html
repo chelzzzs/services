@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  Imagem de pré-visualização (og:image) 1200x630. Para regerar public/og.png:
+  .\scripts\og.ps1
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 40px;
+        padding: 0 72px;
+        background: #f4f1ea;
+        color: #16181d;
+        font-family: "Geist", system-ui, sans-serif;
+        position: relative;
+      }
+      .copy { position: relative; }
+      .who { display: flex; flex-direction: column; gap: 2px; font-size: 20px; color: rgba(22, 24, 29, 0.65); }
+      .who strong { font-family: "Fraunces", serif; font-weight: 600; font-size: 26px; color: #16181d; }
+      h1 {
+        margin-top: 28px;
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 66px;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+      }
+      h1 em { font-style: normal; color: #d9772b; }
+      .url { margin-top: 34px; font-size: 22px; color: #9a4b12; font-weight: 500; }
+      .diagram { position: relative; width: 440px; height: 440px; justify-self: center; }
+      svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .node {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        padding: 9px 16px;
+        border-radius: 999px;
+        background: #f4f1ea;
+        border: 1px solid rgba(22, 24, 29, 0.14);
+        box-shadow: 0 6px 20px -10px rgba(22, 24, 29, 0.35);
+        font-family: "Fraunces", serif;
+        font-weight: 500;
+        font-size: 18px;
+        white-space: nowrap;
+      }
+      .hub { left: 50%; top: 50%; padding: 16px 24px; background: #16181d; color: #f4f1ea; font-size: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="copy">
+      <p class="who"><strong>Michel Zulszeski</strong><span>Desenvolvedor de Software Full Stack</span></p>
+      <h1>Sistemas que fazem o trabalho repetitivo <em>pela sua equipe.</em></h1>
+      <p class="url">Aplicativos, automações, integrações, ERP e CRM</p>
+    </div>
+    <div class="diagram" id="diagram"><span class="node hub">Seu negócio</span></div>
+    <script>
+      // Mesma teia do hero (src/sections/Hero.tsx), desenhada estática
+      const labels = ["ERP", "CRM", "Aplicativo", "Banco de dados", "Planilhas", "E-mail"];
+      const R = 40, rings = [0.3, 0.52, 0.76, 1];
+      const pt = (i, r) => { const a = ((-120 + i * 60) * Math.PI) / 180; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; };
+      let svg = '<svg viewBox="0 0 100 100">';
+      for (const s of rings) {
+        const r = R * s;
+        let d = "";
+        labels.forEach((_, i) => {
+          const [ax, ay] = pt(i, r), [bx, by] = pt(i + 1, r), [mx, my] = pt(i + 0.5, r * 0.8);
+          d += (i === 0 ? `M${ax},${ay}` : "") + ` Q${mx},${my} ${bx},${by}`;
+        });
+        svg += `<path d="${d}" fill="none" stroke="#16181d" stroke-opacity="0.2" stroke-width="0.35"/>`;
+      }
+      labels.forEach((_, i) => {
+        const [x, y] = pt(i, R);
+        svg += `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="#16181d" stroke-opacity="0.3" stroke-width="0.35"/>`;
+      });
+      // dois pulsos parados no meio dos raios, como no hero
+      [1, 4].forEach((i) => {
+        const [x1, y1] = pt(i, R * 0.45), [x2, y2] = pt(i, R * 0.6);
+        svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d9772b" stroke-width="1.1" stroke-linecap="round"/>`;
+      });
+      const el = document.getElementById("diagram");
+      el.insertAdjacentHTML("afterbegin", svg + "</svg>");
+      labels.forEach((label, i) => {
+        const [x, y] = pt(i, R);
+        el.insertAdjacentHTML("beforeend", `<span class="node" style="left:${x}%;top:${y}%">${label}</span>`);
+      });
+    </script>
+  </body>
+</html>

@@ -87,11 +87,14 @@ export function About() {
 export function Contact() {
   return (
     <section className="contact" id="contato" aria-labelledby="contato-title">
-      <div className="contact__inner wrap" data-reveal>
+      <div className="contact__inner wrap">
         <h2 id="contato-title" className="contact__title">
-          O que hoje toma tempo demais na sua operação?
+          Vamos conversar?
         </h2>
-        <p className="contact__lead">Me conte. Respondo com uma ideia de caminho e o que seria preciso para resolver.</p>
+        <p className="contact__lead">
+          Me conte o que hoje toma tempo demais na sua operação. Respondo com uma ideia de caminho e o que seria
+          preciso para resolver.
+        </p>
         <div className="contact__actions">
           <a className="btn btn--solid" href={whatsappHref} target="_blank" rel="noreferrer">
             WhatsApp {contact.whatsappLabel}
