@@ -1,5 +1,6 @@
 import backofficeImg from "./assets/projetos/backoffice.webp";
 import oncologiaImg from "./assets/projetos/app-oncologista.webp";
+import painelImg from "./assets/projetos/painel-paciente.webp";
 
 /**
  * Todo o texto da página. Regras: sem travessão, sem emoji, sem métrica inventada.
@@ -35,7 +36,7 @@ export type Project = {
   /** Print real. Sem print, `art` diz qual ilustração a seção desenha. */
   image?: string;
   imageAlt?: string;
-  art?: "ponto" | "painel";
+  art?: "ponto";
 };
 
 /** Projetos profissionais. Textos adaptados de portfolio-cosmos/src/data/portfolio.ts. */
@@ -76,7 +77,9 @@ export const projects: Project[] = [
     description:
       "Painel nas TVs de todas as unidades de uma rede de clínicas oncológicas, com a fila de pacientes de cada setor vinda do ERP Tasy. Avisa com som quando alguém chega e se reconecta sozinho se a rede cair.",
     tags: ["React", "TypeScript", "Go", "gRPC", "ERP Tasy"],
-    art: "painel",
+    // print real com nome e código do paciente borrados (LGPD)
+    image: painelImg,
+    imageAlt: "Painel de enfermagem numa TV: tempo de espera, paciente com o nome borrado, classificação e horários de agenda e atendimento",
   },
 ];
 

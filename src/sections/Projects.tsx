@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { projects, type Project } from "../content";
 
-/** Projetos reais: print quando existe; o app de ponto e o painel ainda não têm, então levam ilustração. */
+/** Projetos reais: print quando existe; o app de ponto ainda não tem, então leva ilustração. */
 export function Projects() {
   return (
     <section className="projects wrap" id="projetos" aria-labelledby="projetos-title">
@@ -24,8 +24,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div className="project__media">
         {project.image ? (
           <img src={project.image} alt={project.imageAlt ?? ""} width={1280} height={800} loading="lazy" decoding="async" />
-        ) : project.art === "painel" ? (
-          <PainelIllustration />
         ) : (
           <PontoIllustration />
         )}
@@ -123,58 +121,6 @@ function PontoIllustration() {
           ))}
         </div>
       </div>
-      <span className="ponto__note">Ilustração</span>
-    </div>
-  );
-}
-
-/* ---------- Ilustração do Painel do Paciente ---------- */
-
-const queue = [
-  { sector: "Triagem", people: [{ name: "Joana P.", status: "Em atendimento" }, { name: "Rui M.", status: "Aguardando" }] },
-  { sector: "Enfermagem", people: [{ name: "Célia R.", status: "Em atendimento" }, { name: "Paulo S.", status: "Aguardando" }, { name: "Lia T.", status: "Aguardando" }] },
-  { sector: "Consultas", people: [{ name: "Marcos A.", status: "Aguardando" }, { name: "Vera N.", status: "Aguardando" }] },
-];
-
-/** TV da recepção: chamada em destaque, fila por setor e indicador de conexão. Dados fictícios. */
-function PainelIllustration() {
-  const now = useClock();
-  return (
-    <div className="painel" role="img" aria-label="Ilustração do Painel do Paciente: TV com o paciente sendo chamado em destaque e a fila de triagem, enfermagem e consultas">
-      <div className="tv">
-        <header className="tv__head">
-          <span>Recepção · Unidade Centro</span>
-          <span className="tv__status">
-            <i /> Conectado
-          </span>
-          <strong>
-            {two(now.getHours())}:{two(now.getMinutes())}
-          </strong>
-        </header>
-        <div className="tv__body">
-          <div className="tv__call">
-            <span className="tv__label">Chamando agora</span>
-            <strong className="tv__name">Maria A. Souza</strong>
-            <span className="tv__room">Consultório 3</span>
-          </div>
-          <div className="tv__queue">
-            {queue.map((group) => (
-              <div key={group.sector} className="tv__sector">
-                <span className="tv__label">{group.sector}</span>
-                <ul>
-                  {group.people.map((person) => (
-                    <li key={person.name}>
-                      <span>{person.name}</span>
-                      <em className={person.status === "Em atendimento" ? "is-on" : ""}>{person.status}</em>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <span className="tv__stand" aria-hidden="true" />
       <span className="ponto__note">Ilustração</span>
     </div>
   );
