@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties } from "react";
-import { impacts, manualSteps } from "../content";
+import { impacts, manualSteps, t } from "../content";
 import { useSectionProgress } from "../motion";
 
 /**
@@ -23,9 +23,9 @@ export function Impact() {
       <div className="impact__sticky">
         <div className="impact__inner wrap">
           <div className="impact__copy">
-            <p className="eyebrow">Impacto</p>
+            <p className="eyebrow">{t.impactSection.eyebrow}</p>
             <h2 id="impacto-title" className="section-title">
-              O que muda para quem contrata
+              {t.impactSection.title}
             </h2>
             <ol className="impact__items">
               {impacts.map((item, i) => (
@@ -39,13 +39,9 @@ export function Impact() {
 
           <figure className="impact__visual">
             <figcaption>
-              <span>Exemplo: o caminho de um pedido</span>
+              <span>{t.impactSection.caption}</span>
               <strong aria-live="polite">
-                {manualLeft === 0
-                  ? "Nenhuma etapa feita à mão"
-                  : manualLeft === 1
-                    ? "1 etapa feita à mão"
-                    : `${manualLeft} etapas feitas à mão`}
+                {t.impactSection.manualLeft(manualLeft)}
               </strong>
             </figcaption>
             <ol className="tasks">
@@ -56,7 +52,7 @@ export function Impact() {
                   style={{ "--i": i } as CSSProperties}
                 >
                   <span className="task__label">{step}</span>
-                  <span className="task__tag">{i < automated ? "automático" : "manual"}</span>
+                  <span className="task__tag">{i < automated ? t.impactSection.tagAuto : t.impactSection.tagManual}</span>
                 </li>
               ))}
             </ol>

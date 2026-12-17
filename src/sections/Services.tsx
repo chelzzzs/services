@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { services } from "../content";
+import { services, t } from "../content";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -7,9 +7,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function Services() {
   return (
     <section className="services wrap" id="servicos" aria-labelledby="servicos-title">
-      <p className="eyebrow">O que eu faço</p>
+      <p className="eyebrow">{t.servicesSection.eyebrow}</p>
       <h2 id="servicos-title" className="section-title" data-reveal>
-        Software para a sua operação rodar com menos esforço.
+        {t.servicesSection.title}
       </h2>
       <ul className="services__row">
         {services.map((title, i) => (

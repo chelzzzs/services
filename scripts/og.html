@@ -57,14 +57,37 @@
   </head>
   <body>
     <div class="copy">
-      <p class="who"><strong>Michel Zulszeski</strong><span>Desenvolvedor de Software Full Stack</span></p>
-      <h1>Sistemas que fazem o trabalho repetitivo <em>pela sua equipe.</em></h1>
-      <p class="url">Aplicativos, automações, integrações, ERP e CRM</p>
+      <p class="who"><strong>Michel Zulszeski</strong><span id="role">Desenvolvedor de Software Full Stack</span></p>
+      <h1 id="title">Sistemas que fazem o trabalho repetitivo <em>pela sua equipe.</em></h1>
+      <p class="url" id="sub">Aplicativos, automações, integrações, ERP e CRM</p>
     </div>
-    <div class="diagram" id="diagram"><span class="node hub">Seu negócio</span></div>
+    <div class="diagram" id="diagram"><span class="node hub" id="hub">Seu negócio</span></div>
     <script>
+      // Idioma pela query (?lang=pt-PT | en); sem query, português do Brasil. Textos iguais aos de src/content.ts.
+      const texts = {
+        "pt-PT": {
+          role: "Programador de Software Full Stack",
+          title: "Sistemas que fazem o trabalho repetitivo <em>pela sua equipa.</em>",
+          sub: "Aplicações, automações, integrações, ERP e CRM",
+          hub: "O seu negócio",
+          labels: ["ERP", "CRM", "Aplicação", "Base de dados", "Folhas de cálculo", "E-mail"],
+        },
+        en: {
+          role: "Full Stack Software Developer",
+          title: "Systems that do the repetitive work <em>for your team.</em>",
+          sub: "Apps, automations, integrations, ERP and CRM",
+          hub: "Your business",
+          labels: ["ERP", "CRM", "App", "Database", "Spreadsheets", "Email"],
+        },
+      };
+      const lang = new URLSearchParams(location.search).get("lang");
+      const tx = texts[lang];
+      if (tx) {
+        document.documentElement.lang = lang;
+        for (const id of ["role", "title", "sub", "hub"]) document.getElementById(id).innerHTML = tx[id];
+      }
       // Mesma teia do hero (src/sections/Hero.tsx), desenhada estática
-      const labels = ["ERP", "CRM", "Aplicativo", "Banco de dados", "Planilhas", "E-mail"];
+      const labels = tx ? tx.labels : ["ERP", "CRM", "Aplicativo", "Banco de dados", "Planilhas", "E-mail"];
       const R = 40, rings = [0.3, 0.52, 0.76, 1];
       const pt = (i, r) => { const a = ((-120 + i * 60) * Math.PI) / 180; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; };
       let svg = '<svg viewBox="0 0 100 100">';

@@ -1,14 +1,14 @@
 import type { CSSProperties } from "react";
-import { contact, partnerFormats, steps, whatsappHref } from "../content";
+import { contact, partnerFormats, steps, t, whatsappHref } from "../content";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Process() {
   return (
     <section className="process wrap" id="como-trabalho" aria-labelledby="processo-title">
-      <p className="eyebrow">Como eu trabalho</p>
+      <p className="eyebrow">{t.process.eyebrow}</p>
       <h2 id="processo-title" className="section-title" data-reveal>
-        Do primeiro contato ao sistema em uso
+        {t.process.title}
       </h2>
       <ol className="process__steps">
         {steps.map((step, i) => (
@@ -28,14 +28,11 @@ export function Partners() {
     <section className="partners" id="agencias" aria-labelledby="agencias-title">
       <div className="partners__inner wrap">
         <div data-reveal>
-          <p className="eyebrow">Para agências e software houses</p>
+          <p className="eyebrow">{t.partners.eyebrow}</p>
           <h2 id="agencias-title" className="section-title">
-            Sua agência atende o cliente. Eu cuido da parte técnica.
+            {t.partners.title}
           </h2>
-          <p className="partners__lead">
-            Sistemas, painéis, APIs, integrações com CRM e ERP e automações para os projetos dos seus clientes. Atuo
-            como extensão da sua equipe, inclusive em white-label, sem precisar aumentar o time fixo.
-          </p>
+          <p className="partners__lead">{t.partners.lead}</p>
         </div>
         <ul className="partners__formats">
           {partnerFormats.map((format, i) => (
@@ -53,23 +50,18 @@ export function Partners() {
 export function About() {
   return (
     <section className="about wrap" id="sobre" aria-labelledby="sobre-title">
-      <p className="eyebrow">Quem desenvolve</p>
+      <p className="eyebrow">{t.about.eyebrow}</p>
       <div className="about__grid">
         <h2 id="sobre-title" className="section-title" data-reveal>
-          Michel Zulszeski, desenvolvedor de software em Curitiba.
+          {t.about.title}
         </h2>
         <div className="about__text" data-reveal style={{ "--d": "100ms" } as CSSProperties}>
-          <p>
-            Trabalho com backend em Go, microsserviços, APIs e integração com ERP e bancos Oracle em ambiente
-            corporativo, além de interfaces em React e TypeScript.
-          </p>
-          <p>
-            Começo sempre pelo problema do negócio: entender quem usa, o que trava e o que vale a pena automatizar
-            primeiro. A tecnologia vem depois.
-          </p>
+          {t.about.paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
           <p className="about__links">
             <a href={contact.portfolio} target="_blank" rel="noreferrer">
-              Portfólio técnico
+              {t.about.portfolio}
             </a>
             <a href={contact.linkedin} target="_blank" rel="noreferrer">
               LinkedIn
@@ -89,11 +81,10 @@ export function Contact() {
     <section className="contact" id="contato" aria-labelledby="contato-title">
       <div className="contact__inner wrap">
         <h2 id="contato-title" className="contact__title">
-          Vamos conversar?
+          {t.contactSection.title}
         </h2>
         <p className="contact__lead">
-          Me conte o que hoje toma tempo demais na sua operação. Respondo com uma ideia de caminho e o que seria
-          preciso para resolver.
+          {t.contactSection.lead}
         </p>
         <div className="contact__actions">
           <a className="btn btn--solid" href={whatsappHref} target="_blank" rel="noreferrer">
@@ -106,7 +97,7 @@ export function Contact() {
       </div>
       <footer className="footer wrap">
         <span>© {new Date().getFullYear()} Michel Zulszeski</span>
-        <span>Curitiba, PR</span>
+        <span>{t.contactSection.place}</span>
       </footer>
     </section>
   );

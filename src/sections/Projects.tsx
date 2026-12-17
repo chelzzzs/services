@@ -1,13 +1,13 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { projects, type Project } from "../content";
+import { projects, t, type Project } from "../content";
 
 /** Projetos reais: print quando existe; o app de ponto ainda não tem, então leva ilustração. */
 export function Projects() {
   return (
     <section className="projects wrap" id="projetos" aria-labelledby="projetos-title">
-      <p className="eyebrow">Projetos reais</p>
+      <p className="eyebrow">{t.projectsSection.eyebrow}</p>
       <h2 id="projetos-title" className="section-title" data-reveal>
-        Sistemas em uso no dia a dia de empresas
+        {t.projectsSection.title}
       </h2>
       <div className="projects__list">
         {projects.map((project, i) => (
@@ -33,7 +33,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <h3 className="project__name">{project.name}</h3>
         <p className="project__desc">{project.description}</p>
         {project.tags.length > 0 && (
-          <ul className="project__tags" aria-label="Tecnologias">
+          <ul className="project__tags" aria-label={t.projectsSection.tagsLabel}>
             {project.tags.map((tag) => (
               <li key={tag}>{tag}</li>
             ))}
@@ -58,19 +58,7 @@ function useClock() {
   return now;
 }
 
-const marks = [
-  { label: "Entrada", time: "08:02", done: true },
-  { label: "Intervalo", time: "12:00", done: true },
-  { label: "Retorno", time: "13:01", done: true },
-  { label: "Saída", time: "--:--", done: false },
-];
-
-const team = [
-  { initials: "AL", name: "Ana Lima", status: "Em jornada", tone: "on" },
-  { initials: "BR", name: "Bruno Reis", status: "Intervalo", tone: "pause" },
-  { initials: "CS", name: "Carla Souza", status: "Em jornada", tone: "on" },
-  { initials: "DM", name: "Diego Melo", status: "Ainda não registrou", tone: "off" },
-];
+const { marks, team } = t.ponto;
 
 const week = [8.1, 7.9, 8.4, 8, 6.2];
 
@@ -78,17 +66,17 @@ const week = [8.1, 7.9, 8.4, 8, 6.2];
 function PontoIllustration() {
   const now = useClock();
   return (
-    <div className="ponto" role="img" aria-label="Ilustração do app de ponto: tela de registro com relógio e marcações do dia, e tela da gestão com a equipe e as horas da semana">
+    <div className="ponto" role="img" aria-label={t.ponto.label}>
       <div className="phone">
         <div className="phone__notch" />
-        <p className="ponto__hello">{now.getHours() < 12 ? "Bom dia" : now.getHours() < 18 ? "Boa tarde" : "Boa noite"},</p>
-        <p className="ponto__name">Ana</p>
+        <p className="ponto__hello">{t.ponto.greeting(now.getHours())},</p>
+        <p className="ponto__name">{t.ponto.name}</p>
         <p className="ponto__clock">
           {two(now.getHours())}:{two(now.getMinutes())}
           <span>:{two(now.getSeconds())}</span>
         </p>
         <div className="ponto__button">
-          <span>Registrar saída</span>
+          <span>{t.ponto.button}</span>
         </div>
         <ul className="ponto__marks">
           {marks.map((mark) => (
@@ -102,7 +90,7 @@ function PontoIllustration() {
 
       <div className="phone phone--back">
         <div className="phone__notch" />
-        <p className="ponto__title">Equipe hoje</p>
+        <p className="ponto__title">{t.ponto.teamTitle}</p>
         <ul className="ponto__team">
           {team.map((person) => (
             <li key={person.initials}>
@@ -112,16 +100,16 @@ function PontoIllustration() {
             </li>
           ))}
         </ul>
-        <p className="ponto__title ponto__title--small">Horas na semana</p>
+        <p className="ponto__title ponto__title--small">{t.ponto.weekTitle}</p>
         <div className="ponto__week">
           {week.map((hours, i) => (
             <span key={i} style={{ "--h": hours / 9, "--i": i } as CSSProperties}>
-              <i>{["S", "T", "Q", "Q", "S"][i]}</i>
+              <i>{t.ponto.weekDays[i]}</i>
             </span>
           ))}
         </div>
       </div>
-      <span className="ponto__note">Ilustração</span>
+      <span className="ponto__note">{t.ponto.note}</span>
     </div>
   );
 }
