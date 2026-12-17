@@ -287,10 +287,10 @@ body {
 
 .hero {
   position: relative;
-  min-height: 100svh;
+  /* sem altura mínima de tela cheia: em telas altas sobrava um vão grande antes dos serviços */
   display: flex;
   align-items: center;
-  padding-block: 7rem 5rem;
+  padding-block: 7rem 3rem;
   overflow: clip;
 }
 .hero__layer {
@@ -473,7 +473,7 @@ body {
 /* ---------- Serviços ---------- */
 
 .services {
-  padding-block: clamp(5rem, 12vw, 9rem) clamp(3rem, 6vw, 4rem);
+  padding-block: clamp(3rem, 7vw, 5rem) clamp(3rem, 6vw, 4rem);
 }
 .services .section-title {
   max-width: 40rem;
