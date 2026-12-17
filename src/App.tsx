@@ -1,5 +1,6 @@
 import type { MouseEvent } from "react";
 import { locale, locales, t, whatsappHref } from "./content";
+import { Flag } from "./Flags";
 import { useReveal } from "./motion";
 import { About, Contact, Partners, Process } from "./sections/Closing";
 import { Hero } from "./sections/Hero";
@@ -23,11 +24,11 @@ function LanguageSwitcher() {
             hrefLang={item.id}
             lang={item.id}
             title={item.name}
+            aria-label={item.name}
             aria-current={item.id === locale ? "page" : undefined}
             onClick={keepSection}
           >
-            <span className="lang__long">{item.label}</span>
-            <span className="lang__short">{item.short}</span>
+            <Flag locale={item.id} />
           </a>
         </li>
       ))}

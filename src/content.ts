@@ -13,11 +13,11 @@ import painelImg from "./assets/projetos/painel-paciente.webp";
 
 export type Locale = "pt-BR" | "pt-PT" | "en";
 
-/** `short` é o rótulo no celular, onde nome, idioma e botão dividem 375px. */
-export const locales: { id: Locale; label: string; short: string; path: string; name: string }[] = [
-  { id: "pt-BR", label: "PT-BR", short: "BR", path: "", name: "Português (Brasil)" },
-  { id: "pt-PT", label: "PT-PT", short: "PT", path: "pt-pt/", name: "Português (Portugal)" },
-  { id: "en", label: "EN", short: "EN", path: "en/", name: "English" },
+/** No menu cada idioma aparece como bandeira redonda; `name` é o nome lido por leitor de tela e no tooltip. */
+export const locales: { id: Locale; path: string; name: string }[] = [
+  { id: "pt-BR", path: "", name: "Português (Brasil)" },
+  { id: "pt-PT", path: "pt-pt/", name: "Português (Portugal)" },
+  { id: "en", path: "en/", name: "English" },
 ];
 
 const detect = (): Locale => {

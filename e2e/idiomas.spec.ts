@@ -27,12 +27,12 @@ for (const p of pages) {
 
 test("seletor troca de idioma mantendo a seção", async ({ page }) => {
   await page.goto("./#projetos");
-  await page.locator(".lang").getByRole("link", { name: "EN" }).click();
+  await page.locator(".lang").getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/services\/en\/#projetos$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("#projetos").getByRole("heading", { level: 2 })).toHaveText("Systems in daily use at real companies");
 
-  await page.locator(".lang").getByRole("link", { name: "PT-PT" }).click();
+  await page.locator(".lang").getByRole("link", { name: "Português (Portugal)" }).click();
   await expect(page).toHaveURL(/\/services\/pt-pt\/#projetos$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
 });
