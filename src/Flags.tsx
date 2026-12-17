@@ -35,11 +35,16 @@ const shapes: Record<Locale, ReactNode> = {
   ),
   en: (
     <>
-      <rect width="32" height="32" fill="#012169" />
-      <path d="M0 0 32 32M32 0 0 32" stroke="#fff" strokeWidth="6" />
-      <path d="M0 0 32 32M32 0 0 32" stroke="#c8102e" strokeWidth="2" />
-      <path d="M16 0v32M0 16h32" stroke="#fff" strokeWidth="9" />
-      <path d="M16 0v32M0 16h32" stroke="#c8102e" strokeWidth="5" />
+      <rect width="32" height="32" fill="#fff" />
+      {/* 13 listras, 7 vermelhas */}
+      {Array.from({ length: 7 }, (_, i) => (
+        <rect key={i} y={(i * 2 * 32) / 13} width="32" height={32 / 13} fill="#b22234" />
+      ))}
+      <rect width="15" height={(7 * 32) / 13} fill="#3c3b6e" />
+      {/* estrelas simplificadas em pontos: em 24px estrela de cinco pontas vira borrão */}
+      {[3, 6.5, 10].flatMap((y, row) =>
+        (row % 2 ? [4.5, 8.5, 12.5] : [2.5, 6.5, 10.5]).map((x) => <circle key={`${x}-${y}`} cx={x} cy={y + 1} r="0.9" fill="#fff" />),
+      )}
     </>
   ),
 };
